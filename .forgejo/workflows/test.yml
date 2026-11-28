@@ -1,0 +1,66 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Every step runs one Makefile target, so CI and `make gates` share one
+# definition. Registry authentication is configured on the runner.
+jobs:
+  # Lints first: they red most often.
+  quality:
+    runs-on: heavy
+    container:
+      image: git.stormdevelopments.ca/official-private/storm-ci-rust:1.95-1
+
+    steps:
+      - name: Checkout code
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git clone --depth 1 --branch "$BRANCH" "https://any:${GITHUB_TOKEN}@git.stormdevelopments.ca/${GITHUB_REPOSITORY}.git" .
+
+      - name: Formatting (read-only)
+        run: make fmt
+
+      - name: Clippy, every target, every warning an error
+        run: make clippy
+
+      - name: Docs build, every warning an error
+        run: make doc
+
+  test:
+    runs-on: heavy
+    container:
+      image: git.stormdevelopments.ca/official-private/storm-ci-rust:1.95-1
+
+    steps:
+      - name: Checkout code
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git clone --depth 1 --branch "$BRANCH" "https://any:${GITHUB_TOKEN}@git.stormdevelopments.ca/${GITHUB_REPOSITORY}.git" .
+
+      - name: Unit tests, integration tests and the README's examples
+        run: make test
+
+      - name: The crate packs and builds from its own tarball
+        run: make package
+
+  # Its own job, so a red here is an advisory and never a lint.
+  security:
+    runs-on: heavy
+    container:
+      image: git.stormdevelopments.ca/official-private/storm-ci-rust:1.95-1
+
+    steps:
+      - name: Checkout code
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          git clone --depth 1 --branch "$BRANCH" "https://any:${GITHUB_TOKEN}@git.stormdevelopments.ca/${GITHUB_REPOSITORY}.git" .
+
+      - name: Dependency advisories against Cargo.lock
+        run: make audit

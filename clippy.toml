@@ -1,0 +1,2 @@
+# Names that are words here, not code to put in backticks.
+doc-valid-idents = ["SpellBlock", ".."]
