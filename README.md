@@ -71,5 +71,4 @@ the tests, the docs build, the advisory scan and a packaging check.
 
 AGPL-3.0. The full text is in the `LICENSE` file.
 
-Copyright (c) 2026 Mathew Storm. Maintained by
-[Storm Developments](https://stormdevelopments.ca).
+Maintained by [Storm Developments](https://stormdevelopments.ca).
