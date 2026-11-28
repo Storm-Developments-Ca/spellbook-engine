@@ -1,0 +1,24 @@
+# Python glue for spellbook-engine. It holds no logic: every answer comes from
+# the engine crate one folder up.
+[package]
+name = "spellbook-engine-python"
+version = "0.1.0"
+edition = "2021"
+description = "Python bindings for spellbook-engine."
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+name = "spellbook_engine_python"
+crate-type = ["cdylib"]
+
+[dependencies]
+engine = { package = "spellbook-engine", path = ".." }
+# abi3: one wheel per platform serves every Python from 3.10 up.
+pyo3 = { version = "0.30", features = ["abi3-py310", "extension-module"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Its own workspace, so the engine's Cargo.lock stays free of Python's crates.
+[workspace]

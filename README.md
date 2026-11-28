@@ -70,10 +70,16 @@ assert_eq!(
 - Know which block names exist. An unknown name is the host's error to raise.
 - Depend on anything. The crate has no dependencies and no `unsafe`.
 
+## From Python
+
+The `python/` folder is the Python glue: the same engine as the module
+`spellbook_engine`, with no logic of its own. See `python/README.md`.
+
 ## Development
 
 `make gates` runs what CI runs: formatting, clippy with every warning an error,
-the tests, the docs build, the advisory scan and a packaging check.
+the tests, the docs build, the advisory scan and a packaging check. `make python`
+builds the Python glue and runs its tests.
 
 ## License
 

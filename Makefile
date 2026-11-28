@@ -2,7 +2,7 @@
 # lock: a drifted Cargo.lock reds instead of being rewritten in the job.
 CARGO ?= cargo
 
-.PHONY: gates fmt clippy test doc audit package
+.PHONY: gates fmt clippy test doc audit package python
 
 # What CI runs, one target per step, in the order they red.
 gates: fmt clippy test doc audit package
@@ -24,3 +24,9 @@ audit: ## Advisories against Cargo.lock
 
 package: ## The crate packs and builds from its own tarball
 	$(CARGO) package --locked --allow-dirty
+
+# The Python glue (python/). Not in `gates`: the CI image carries no Python.
+python: ## Lint the glue, build it into python/.venv and run its tests
+	cd python && $(CARGO) fmt --check && $(CARGO) clippy --locked -- -D warnings
+	cd python && uv venv -q --allow-existing .venv && uv pip install -q -p .venv/bin/python maturin pytest
+	cd python && .venv/bin/maturin develop -q && .venv/bin/pytest -q tests
