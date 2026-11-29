@@ -33,7 +33,12 @@ except spellbook_engine.SpellbookSyntaxError as error:
 ## Development
 
 From the repository root, `make python` builds the module into a virtual
-environment and runs these tests.
+environment and runs these tests. `make python-dist` builds the wheel and the
+source archive into `python/dist`, installs each alone and runs the tests
+against it.
+
+The wheel is for Linux on x86-64, glibc 2.17 or newer. Anywhere else, pip builds
+from the source archive, which needs a Rust toolchain.
 
 ## License
 

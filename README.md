@@ -79,7 +79,8 @@ The `python/` folder is the Python glue: the same engine as the module
 
 `make gates` runs what CI runs: formatting, clippy with every warning an error,
 the tests, the docs build, the advisory scan and a packaging check. `make python`
-builds the Python glue and runs its tests.
+builds the Python glue and runs its tests, and `make python-dist` builds what is
+uploaded and tests an install of each file.
 
 ## License
 

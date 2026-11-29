@@ -1,5 +1,6 @@
 """The glue hands the engine's answers to Python unchanged."""
 
+import importlib.metadata
 import pathlib
 import re
 
@@ -116,3 +117,9 @@ def test_the_module_ships_its_type_hints():
     package = pathlib.Path(spellbook_engine.__file__).parent
     assert (package / "py.typed").exists()
     assert (package / "__init__.pyi").exists()
+
+
+def test_the_install_carries_the_license():
+    files = importlib.metadata.files("spellbook-engine") or []
+    assert any(file.name == "LICENSE" for file in files)
+
