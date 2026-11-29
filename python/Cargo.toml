@@ -2,7 +2,7 @@
 # the engine crate one folder up.
 [package]
 name = "spellbook-engine-python"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Python bindings for spellbook-engine."
 license = "AGPL-3.0-only"

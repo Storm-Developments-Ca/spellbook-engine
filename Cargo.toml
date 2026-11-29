@@ -1,6 +1,6 @@
 [package]
 name = "spellbook-engine"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "The SpellBlock syntax engine: splits a markdown document into markdown and {~ block ~} segments, and refuses what the syntax forbids."
 license = "AGPL-3.0-only"

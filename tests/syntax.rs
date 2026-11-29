@@ -146,6 +146,25 @@ fn whitespace_and_newlines_may_sit_between_the_parts_of_a_tag() {
 }
 
 #[test]
+fn a_flag_may_come_before_any_other_attribute() {
+    let block = only_block("{~ tile lead name=\"A\" .wide #top end /~}");
+    assert_eq!(
+        block.attrs,
+        [
+            Attr::Flag("lead"),
+            Attr::Pair {
+                key: "name",
+                value: "A"
+            },
+            Attr::Class("wide"),
+            Attr::Id("top"),
+            Attr::Flag("end"),
+        ]
+    );
+    assert!(only_block("{~ accordion open title=\"x\" ~}{~~}").has_flag("open"));
+}
+
+#[test]
 fn get_returns_the_last_pair_and_ignores_flags() {
     let block = only_block("{~ a k=1 k=2 flag /~}");
     assert_eq!(block.get("k"), Some("2"));

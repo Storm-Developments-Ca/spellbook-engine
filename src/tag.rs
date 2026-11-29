@@ -109,8 +109,11 @@ impl<'a> Cursor<'a> {
                 self.pos += 1;
                 self.take_while(|c| is_word(c) || c == '-');
                 let key = &self.src[start..self.pos];
+                // A flag keeps the space after it: the next attribute needs it.
+                let after_key = self.pos;
                 self.skip_whitespace();
                 if !self.eat("=") {
+                    self.pos = after_key;
                     return Ok(Attr::Flag(key));
                 }
                 self.skip_whitespace();
