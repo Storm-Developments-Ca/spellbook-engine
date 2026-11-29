@@ -4,7 +4,7 @@
 
 [![CI](https://git.stormdevelopments.ca/official-public/spellbook-engine/actions/workflows/test.yml/badge.svg)](https://git.stormdevelopments.ca/official-public/spellbook-engine/actions)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](https://git.stormdevelopments.ca/official-public/spellbook-engine/src/branch/main/LICENSE)
-![33 tests](https://img.shields.io/badge/tests-34-blue.svg)
+![34 tests](https://img.shields.io/badge/tests-34-blue.svg)
 ![4 source files](https://img.shields.io/badge/source_files-4-blue.svg)
 ![0 dependencies](https://img.shields.io/badge/dependencies-0-blue.svg)
 
