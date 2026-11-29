@@ -4,9 +4,10 @@ build-backend = "maturin"
 
 [project]
 name = "spellbook-engine"
-version = "0.1.0"
+version = "0.1.0.post1"
 description = "The SpellBlock syntax engine, for Python."
-readme = "README.md"
+# The readme is named in Cargo.toml: there its path survives the move into a source archive.
+dynamic = ["readme"]
 requires-python = ">=3.10"
 license = "AGPL-3.0-only"
 keywords = ["markdown", "parser", "spellbook", "django"]

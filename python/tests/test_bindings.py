@@ -123,3 +123,8 @@ def test_the_install_carries_the_license():
     files = importlib.metadata.files("spellbook-engine") or []
     assert any(file.name == "LICENSE" for file in files)
 
+
+def test_the_install_describes_the_python_module():
+    description = importlib.metadata.metadata("spellbook-engine").get_payload()
+    assert description.startswith("# spellbook-engine for Python")
+
