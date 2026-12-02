@@ -5,7 +5,7 @@ name = "spellbook-engine-python"
 version = "0.1.1"
 edition = "2021"
 description = "Python bindings for spellbook-engine."
-license = "AGPL-3.0-only"
+license = "MPL-2.0"
 readme = "README.md"
 publish = false
 

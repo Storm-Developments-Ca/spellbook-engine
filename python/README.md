@@ -42,4 +42,4 @@ from the source archive, which needs a Rust toolchain.
 
 ## License
 
-AGPL-3.0. The full text is in the repository's `LICENSE` file.
+MPL-2.0. The full text is in the repository's `LICENSE` file.
