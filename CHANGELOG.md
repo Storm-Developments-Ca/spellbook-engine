@@ -5,6 +5,15 @@ and the crate follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
+### Changed
+
+- The licence is now MPL-2.0. It was AGPL-3.0. Versions 0.1.0 and 0.1.1 stay
+  under the AGPL-3.0 they were published with.
+
+Nothing about how the engine reads a document has changed.
+
 ## [0.1.1] - 2026-11-29
 
 ### Fixed
